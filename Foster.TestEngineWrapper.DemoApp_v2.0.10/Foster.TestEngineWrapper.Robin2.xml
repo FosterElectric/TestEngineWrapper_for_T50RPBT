@@ -1,0 +1,1445 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Foster.TestEngineWrapper.Robin2</name>
+    </assembly>
+    <members>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Anritsu.BluetoothTestClient">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.BluetoothTestClient.#ctor(System.String,System.Int32,System.IO.Ports.Parity,System.Int32,System.IO.Ports.StopBits)">
+            <summary>
+            Initializes a new instance of <see cref="T:Foster.TestEngineWrapper.Robin2.Anritsu.BluetoothTestClient"/> class.
+            </summary>
+            <param name="portName">The port name.</param>
+            <param name="baudRate">The baud rate. The default value is 19,200.</param>
+            <param name="parity">The parity. THe default value is None.</param>
+            <param name="dataBits">The data bits. The default value is 8.</param>
+            <param name="stopBits">The stop bits. The default value is One.</param>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Anritsu.BluetoothTestClient.IsOpen">
+            <summary>
+            Gets the flag indicating whether the current connection is opened or not.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Anritsu.BluetoothTestClient.GetPortNames">
+            <summary>
+            Gets an array of serial port names for the current computer.
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.BluetoothTestClient.Open">
+            <summary>
+            Opens a new connection.
+            </summary>
+            <returns>A <see cref="T:System.Boolean"/> value indicating where the operation is succeeded or not.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.BluetoothTestClient.Close">
+            <summary>
+            Closes the current connection.
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.BluetoothTestClient.CWChannelMeasure(System.Int32,System.Double)">
+            <summary>
+            Sends a CW channel measurement command.
+            </summary>
+            <param name="channel">The channel.</param>
+            <param name="gateWidth">The gate width.</param>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.BluetoothTestClient.CWFreqMeasure(System.Double,System.Double)">
+            <summary>
+            Sends a CW frequency measurement command.
+            </summary>
+            <param name="frequency">The frequency.</param>
+            <param name="gateWidth">The gate width.</param>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.BluetoothTestClient.CWGetResult(Foster.TestEngineWrapper.Robin2.Anritsu.CWMeasureResultType,System.Int32)">
+            <summary>
+            Sends a CW result command.
+            </summary>
+            <param name="resultType">The result type.</param>
+            <param name="timeout">The timeout to read result in seconds.</param>
+            <returns>Returns an array of <see cref="T:System.Double"/> values.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.BluetoothTestClient.SendCommand(Foster.TestEngineWrapper.Robin2.Anritsu.IRemoteCommand)">
+            <summary>
+            Sends a command.
+            </summary>
+            <param name="command">The command.</param>
+            <exception cref="T:System.InvalidOperationException">Throws when the collection is closed.</exception>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.BluetoothTestClient.GetResponse``1(System.Int32)">
+            <summary>
+            Gets the response.
+            </summary>
+            <param name="timeout">The read timeout in seconds.</param>
+            <typeparam name="TResponse">The response type.</typeparam>
+            <returns>Returns the response.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.BluetoothTestClient.OnDataReceived(System.Object,System.IO.Ports.SerialDataReceivedEventArgs)">
+            <summary>
+            The serial data received event handler.
+            </summary>
+            <param name="sender">The event sender.</param>
+            <param name="e">The event data.</param>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.BluetoothTestClient.Finalize">
+            <inheritdoc />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.BluetoothTestClient.Dispose">
+            <summary>
+            Releases all resources used by this client.
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Anritsu.CWChannelMeasureCommand">
+            <summary>
+            Represents a CW channel measurement command.
+            </summary>
+            <inheritdoc cref="T:Foster.TestEngineWrapper.Robin2.Anritsu.IRemoteCommand"/>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.CWChannelMeasureCommand.#ctor(System.Int32,System.Double)">
+            <summary>
+            Initializes a new instance of <see cref="T:Foster.TestEngineWrapper.Robin2.Anritsu.CWChannelMeasureCommand"/> class.
+            </summary>
+            <param name="channel">The channel.</param>
+            <param name="gateWidth">The gate width.</param>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Anritsu.CWChannelMeasureCommand.ChannelMode">
+            <summary>
+            Gets the channel mode.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Anritsu.CWChannelMeasureCommand.Channel">
+            <summary>
+            Gets the channel.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Anritsu.CWChannelMeasureCommand.GateWidth">
+            <summary>
+            Gets the gate width.
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.CWChannelMeasureCommand.ToCommand">
+            <inheritdoc />
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Anritsu.CWFreqMeasureCommand">
+            <summary>
+            Represents a CW frequency measurement command.
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.CWFreqMeasureCommand.#ctor(System.Double,System.Double)">
+            <summary>
+            Initializes a new instance of <see cref="T:Foster.TestEngineWrapper.Robin2.Anritsu.CWFreqMeasureCommand"/> class.
+            </summary>
+            <param name="frequency">The frequency.</param>
+            <param name="gateWidth">The gate width.</param>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Anritsu.CWFreqMeasureCommand.ChannelMode">
+            <summary>
+            Gets the channel mode.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Anritsu.CWFreqMeasureCommand.Frequency">
+            <summary>
+            Gets the frequency.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Anritsu.CWFreqMeasureCommand.GateWidth">
+            <summary>
+            Gets the gate width.
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.CWFreqMeasureCommand.ToCommand">
+            <inheritdoc />
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Anritsu.CWResultCommand">
+            <summary>
+            Represents a CW result command.
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.CWResultCommand.#ctor(Foster.TestEngineWrapper.Robin2.Anritsu.CWMeasureResultType)">
+            <summary>
+            Initializes a new instance of <see cref="T:Foster.TestEngineWrapper.Robin2.Anritsu.CWResultCommand"/> class.
+            </summary>
+            <param name="resultType">The result type.</param>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Anritsu.CWResultCommand.ResultType">
+            <summary>
+            Gets the result type.
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.CWResultCommand.ToCommand">
+            <inheritdoc />
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Anritsu.IRemoteCommand">
+            <summary>
+            Provides a mechanism for generating text command to send by RS-232.
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.IRemoteCommand.ToCommand">
+            <summary>
+            Converts the current command to text.
+            </summary>
+            <returns>Returns a <see cref="T:System.String"/> that represents an Anritsu Bluetooth test set command.</returns>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Anritsu.Constants">
+            <summary>
+            Defines the constant values for Anritsu.
+            </summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Anritsu.Constants.CMD_CW_MEASUREMENT">
+            <summary>CW measurement command name.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Anritsu.Constants.CMD_CW_RESULT">
+            <summary>CW result command name.</summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Anritsu.CWChannelMode">
+            <summary>
+            Defines the CW measure channel mode
+            </summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Anritsu.CWChannelMode.CHAN">
+            <summary>
+            Channel mode
+            </summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Anritsu.CWChannelMode.FREQ">
+            <summary>
+            Frequency mode
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Anritsu.CWMeasureResultType">
+            <summary>
+            Defines the CW measure retype type.
+            </summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Anritsu.CWMeasureResultType.FREQOFF">
+            <summary>
+            Frequency off result type
+            </summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Anritsu.CWMeasureResultType.POWER">
+            <summary>
+            Power result type
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Anritsu.CWResultResponse">
+            <summary>
+            Represents an CW test result response.
+            </summary>
+            <inheritdoc cref="T:Foster.TestEngineWrapper.Robin2.Anritsu.IRemoteResponse"/>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Anritsu.CWResultResponse.Results">
+            <summary>
+            Gets the results.
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.CWResultResponse.Parse(System.String)">
+            <inheritdoc />
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Anritsu.IRemoteResponse">
+            <summary>
+            Provide a mechanism for parsing response from text received by RS-232.
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Anritsu.IRemoteResponse.Parse(System.String)">
+            <summary>
+            Parses the received text.
+            </summary>
+            <param name="text">The text to parse.</param>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiData">
+            <summary>
+            Represents an AHI data.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiData.VendorId">
+            <summary>
+            Gets the vendor ID.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiData.OperationCode">
+            <summary>
+            Gets the operation code.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiData.Parameters">
+            <summary>
+            Gets the parameters.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiData.ParameterLength">
+            <summary>
+            Gets the parameter length.
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiData.GetParameter(System.Int32)">
+            <summary>
+            Gets the parameter at index.
+            </summary>
+            <param name="index">The index.</param>
+            <returns>Returns an <see cref="T:System.UInt16"/> value containing the parameter.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiData.GetParameterArray(System.Int32,System.Int32)">
+            <summary>
+            Gets the parameters.
+            </summary>
+            <param name="offset">The offset.</param>
+            <param name="length">The length.</param>
+            <returns>Returns an array of <see cref="T:System.UInt16"/> values containing the parameters.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiData.GetParameterArray(System.Int32)">
+            <summary>
+            Gets the parameters.
+            </summary>
+            <param name="offset">The offset.</param>
+            <returns>Returns an array of <see cref="T:System.UInt16"/> values containing the parameters.</returns>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiPackage">
+            <summary>
+            Represents an AHI package.
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiPackage.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiPackage"/> class.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiPackage.Channel">
+            <summary>
+            Gets the channel.
+            </summary>
+            <value>The channel.</value>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiPackage.Data">
+            <summary>
+            Gets the data.
+            </summary>
+            <value>The data.</value>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiPackage.DataLength">
+            <summary>
+            Gets the data length.
+            </summary>
+            <value>The data length.</value>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiPackage.GetData(System.Int32)">
+            <summary>
+            Gets the data at index.
+            </summary>
+            <param name="index">The index.</param>
+            <returns>Returns an <see cref="T:System.UInt16"/> value containing the data.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiPackage.GetDataArray(System.Int32)">
+            <summary>
+            Gets the data array.
+            </summary>
+            <param name="offset">The offset.</param>
+            <returns>Returns an array of <see cref="T:System.UInt16"/> values containing the data.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiPackage.GetDataArray(System.Int32,System.Int32)">
+            <summary>
+            Gets the data array.
+            </summary>
+            <param name="offset">The offset.</param>
+            <param name="length">The length.</param>
+            <returns>Returns an array of <see cref="T:System.UInt16"/> values containing the data.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiPackage.ToString">
+            <summary>
+            Returns a <see cref="T:System.String" /> that represents this instance.
+            </summary>
+            <returns>A <see cref="T:System.String" /> that represents this instance.</returns>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiClearHandsetPDLCommand">
+            <summary>
+            Represents an AHI clear handset PDL command.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiClearHandsetPDLCommand.#ctor">
+            <summary>
+            Initializes a new instance of <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiClearHandsetPDLCommand"/> class.
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand">
+            <summary>
+            Represents an AHI command.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiData" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiData" />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand.#ctor(System.UInt16)">
+            <summary>
+            Initializes a new instance of <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand"/> class.
+            </summary>
+            <param name="operationCode">The operation code.</param>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand.Parameters">
+            <inheritdoc />
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand.Data">
+            <inheritdoc />
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiFactoryResetCommand">
+            <summary>
+            Represents an AHI factory reset command.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiFactoryResetCommand.#ctor">
+            <summary>
+            Initializes a new instance of <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiFactoryResetCommand"/> class.
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetBatteryLevelCommand">
+            <summary>
+            Represents an AHI get battery voltage command..
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetBatteryLevelCommand.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetBatteryVoltageCommand"/> class.
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetBatteryVoltageCommand">
+            <summary>
+            Represents an AHI get battery voltage command..
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetBatteryVoltageCommand.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetBatteryVoltageCommand"/> class.
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetBluetoothAddressCommand">
+            <summary>
+            Represents an AHI get bluetooth address command.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetBluetoothAddressCommand.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetBluetoothAddressCommand"/> class.
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetEarbudPositionCommand">
+            <summary>
+            Represents an AHI get earbud position command.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetEarbudPositionCommand.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetEarbudPositionCommand"/> class.
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetFirmwareVersionCommand">
+            <summary>
+            Represents and AHI get firmware version command.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetFirmwareVersionCommand.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetFirmwareVersionCommand"/> class.
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetFuelGaugeProfileCommand">
+            <summary>
+            Represents an AHI get fuel gauge profile command..
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetFuelGaugeProfileCommand.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetFuelGaugeProfileCommand"/> class.
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetTWSPrimaryBDACommand">
+            <summary>
+            Represents Custom AHI Command - Get TWS Primary Address.
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetTWSPrimaryBDACommand.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetTWSPrimaryBDACommand"/> class.
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetVthmValueCommand">
+            <summary>
+            Represents an AHI get Vthm value command.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetVthmValueCommand.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiGetVthmValueCommand"/> class.
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiMeasurementTemperatureCommand">
+            <summary>
+            Represents an AHI measurement temperature command.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiMeasurementTemperatureCommand.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiMeasurementTemperatureCommand"/> class.
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiProhibitPeerPairingCommand">
+            <summary>
+            Represents an AHI prohibit peer paring command.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiProhibitPeerPairingCommand.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiProhibitPeerPairingCommand"/> class.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiProhibitPeerPairingCommand.Disable">
+            <summary>
+            Gets or sets whether the peer pairing mode or not. The default value is false.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiProhibitPeerPairingCommand.Parameters">
+            <summary>
+            Gets the parameters.
+            </summary>
+            <value>The parameters.</value>
+            <inheritdoc />
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiProximitySensorControlCommand">
+            <summary>
+            Represents an AHI Proximity Sensor Control command.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiProximitySensorControlCommand.#ctor">
+            <summary>
+            Initializes a new instance of <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiProximitySensorControlCommand"/> class.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiProximitySensorControlCommand.Enable">
+            <summary>
+            Gets or sets whether enable the proximity sensor or not.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiProximitySensorControlCommand.Parameters">
+            <summary>
+            Gets the parameters.
+            </summary>
+            <value>The parameters.</value>
+            <inheritdoc />
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiRestoreDefaultCommand">
+            <summary>
+            Represents an AHI factory reset command.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiRestoreDefaultCommand.#ctor">
+            <summary>
+            Initializes a new instance of <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiRestoreDefaultCommand"/> class.
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiRunFuelGaugeInitCommand">
+            <summary>
+            Represents an AHI Run fuel gauge ic initialize command.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiRunFuelGaugeInitCommand.#ctor">
+            <summary>
+            Initializes a new instance of <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiRunFuelGaugeInitCommand"/> class.
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiSensorTestCommand">
+            <summary>
+            Represents an AHI sensor test command.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiSensorTestCommand.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiSensorTestCommand"/> class.
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiSetAncCommand">
+            <summary>
+            Represents an AHI Set ANC command.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiSetAncCommand.#ctor(Foster.TestEngineWrapper.Robin2.Qualcomm.AncParam)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiSetAncCommand"/> class.
+            </summary>
+            <param name="ancSetting">The anc setting.</param>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiSetAncCommand.AncParam">
+            <summary>
+            Gets the anc setting.
+            </summary>
+            <value>The anc setting.</value>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiSetAncCommand.Parameters">
+            <summary>
+            Gets the parameters.
+            </summary>
+            <value>The parameters.</value>
+            <inheritdoc />
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiSetOperationModeCommand">
+            <summary>
+            Represents an AHI set operation mode command.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand" />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiSetOperationModeCommand.#ctor(Foster.TestEngineWrapper.Robin2.Qualcomm.OperationMode)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiSetOperationModeCommand"/> class.
+            </summary>
+            <param name="operationMode">The operation mode.</param>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiSetOperationModeCommand.OperationMode">
+            <summary>
+            Gets the operation mode.
+            </summary>
+            <value>The operation mode.</value>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiSetOperationModeCommand.Parameters">
+            <summary>
+            Gets the parameters.
+            </summary>
+            <value>The parameters.</value>
+            <inheritdoc />
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants">
+            <summary>
+            Defines the constant values for Test Engine.
+            </summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.DEFAULT_VENDOR_ID">
+            <summary>The default vendor ID.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.DEFAULT_CHANNEL">
+            <summary>The default channel.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.DATA_LEN_MIN">
+            <summary>The minimum length of data.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.DATA_LEN_MAX">
+            <summary>The maximum length of data.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_SET_OPERATION_MODE">
+            <summary>Command Operation code: Set Operation Mode.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_RSP_SET_OPERATION_MODE">
+            <summary>Response Operation code: Set Operation Mode.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_SENSOR_TEST">
+            <summary>Command Operation code: Sensor Test.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_RSP_SENSOR_TEST">
+            <summary>Response Operation code: Sensor Test.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_GET_EARBUD_POSITION">
+            <summary>Command Operation code: Get Earbud Position.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_RSP_GET_EARBUD_POSITION">
+            <summary>Response Operation code: Get Earbud Position.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_GET_BATTERY_VOLTAGE">
+            <summary>Command Operation code: Get Buttery Voltage.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_RSP_GET_BATTERY_VOLTAGE">
+            <summary>Response Operation code: Get Buttery Voltage.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_GET_VTHM_VALUE">
+            <summary>Command Operation code: Get Vthm Value.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_RSP_GET_VTHM_VALUE">
+            <summary>Response Operation code: Get Vthm Value.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_GET_FIRMWARE_VERSION">
+            <summary>Command Operation code: Get Firmware Version.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_RSP_GET_FIRMWARE_VERSION">
+            <summary>Response Operation code: Get Firmware Version.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_GET_BLUETOOTH_ADDRESS">
+            <summary>Command Operation code: Get Bluetooth Address.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_RSP_GET_BLUETOOTH_ADDRESS">
+            <summary>Response Operation code: Get Bluetooth Address.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_GET_TWS_PRIMARY_BDA">
+            <summary>Command Operation code: Get TWS primary BDA.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_RSP_GET_TWS_PRIMARY_BDA">
+            <summary>Response Operation code: Get TWS primary BDA.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_PROXIMITY_SENSOR_CONTROL">
+            <summary>Command Operation code: Proximity sensor control.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_RSP_PROXIMITY_SENSOR_CONTROL">
+            <summary>Response Operation code: Proximity sensor control.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_PROHIBIT_PEER_PAIRING">
+            <summary>Command Operation code: Proximity sensor control.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_RSP_PROHIBIT_PEER_PAIRING">
+            <summary>Response Operation code: Proximity sensor control.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_FACTORY_RESET">
+            <summary>Command Operation code: Factory Reset.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_RSP_FACTORY_RESET">
+            <summary>Response Operation code: Factory Reset.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_CLEAR_HANDSET_PDL">
+            <summary>Command Operation code: Clear handset PDL.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_RSP_CLEAR_HANDSET_PDL">
+            <summary>Response Operation code: Clear handset PDL.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_SET_ANC">
+            <summary>Command Operation code: Set ANC.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_RSP_SET_ANC">
+            <summary>Response Operation code: Set ANC.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_GET_FUEL_PROFILE_ID">
+            <summary>Command Operation code: Get Fuel Gauge Profile ID.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_RSP_FUEL_PROFILE_ID">
+            <summary>Response Operation code: Get Fuel Gauge Profile ID.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_GET_BATTERY_LEVEL">
+            <summary>Command Operation code: Get Battery Level.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_RSP_BATTERY_LEVEL">
+            <summary>Response Operation code: Get Battery Level.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_RESTORE_DEFAULT">
+            <summary>Command Operation code: Restore Default.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_RSP_RESTORE_DEFAULT">
+            <summary>Response Operation code: Restore Default.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_RUN_FUEL_INIT">
+            <summary>Command Operation code: Run Fuel Gauge Initialize.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_RSP_RUN_FUEL_INIT">
+            <summary>Response Operation code: Run Fuel Gauge Initialize.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_CMD_MEASUREMENT_TEMPERATURE">
+            <summary>Command Operation code: Measurement Temperature.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.OP_RSP_MEASUREMENT_TEMPERATURE">
+            <summary>Response Operation code: Measurement Temperature.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.RET_INVALID_HANDLE">
+            <summary>Result Code: Invalid handle.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.RET_ERROR">
+            <summary>Result Code: Error.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.RET_OK">
+            <summary>Result Code: OK.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Constants.RET_UNSUPPORTED_FUNCTION">
+            <summary>Result Code: Unsupported function.</summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.Result">
+            <summary>
+            Defines the AHI command result.
+            </summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Result.NoError">
+            <summary>No error.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Result.Error">
+            <summary>Error happened.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Result.Busy">
+            <summary>The device is busy.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.Result.Timeout">
+            <summary>The timeout.</summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.HostTransport">
+            <summary>
+            Defines the protocol to be used when setting up the communication with the device.
+            </summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.HostTransport.BCSP">
+            <summary>The BCSP port.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.HostTransport.USB">
+            <summary>The USB port.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.HostTransport.H4">
+            <summary>The H4 port.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.HostTransport.H5">
+            <summary>The H5 port.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.HostTransport.H4DS">
+            <summary>The H4DS port.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.HostTransport.PTAP">
+            <summary>The PTAP port.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.HostTransport.TRB">
+            <summary>The TRB port.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.HostTransport.USB_DBG">
+            <summary>The USB debug port.</summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.DebugTransport">
+            <summary>
+            Defines the protocol to be used when setting up the communication with the device.
+            </summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.DebugTransport.Default">
+            <summary>The default port.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.DebugTransport.LPT_SPI">
+            <summary>The LPT SPI port.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.DebugTransport.USB_SPI">
+            <summary>The USB SPI port.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.DebugTransport.USB_TRB">
+            <summary>The USB TRB port.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.DebugTransport.USB_DBG">
+            <summary>The USB Debug port.</summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.OperationMode">
+            <summary>
+            Defines the operation mode.
+            </summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.OperationMode.FactoryTestModeMain">
+            for T50 RP project
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.SensorModule">
+            <summary>
+            Defines the sensor module..
+            </summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.SensorModule.TouchSensor">
+            <summary>The Touch Sensor.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.SensorModule.Ecompass">
+            <summary>The e-Compass.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.SensorModule.GyroAndAccelerometer">
+            <summary>The Gyro and Accelerometer.</summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.EarbudPosition">
+            <summary>
+            Defines the Earbud position.
+            </summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.EarbudPosition.Unknown">
+            <summary>The unknown position.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.EarbudPosition.Left">
+            <summary>The Left position.</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.EarbudPosition.Right">
+            <summary>The Right position.</summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AncParam">
+            <summary>
+            Defines the Earbud position.
+            </summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.AncParam.Off">
+            <summary>ANC On</summary>
+        </member>
+        <member name="F:Foster.TestEngineWrapper.Robin2.Qualcomm.AncParam.On">
+            <summary>ANC Off</summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineApi">
+            <summary>
+            The Test Engine API.
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiBatteryLevelResponse">
+            <summary>
+            Represents an AHI battery voltage response.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiBatteryLevelResponse.Value">
+            <summary>
+            Gets the value.
+            </summary>
+            <value>The value.</value>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiBatteryLevelResponse.Initialize(System.Int32,System.UInt16[])">
+            <inheritdoc />
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiBatteryVoltageResponse">
+            <summary>
+            Represents an AHI battery voltage response.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiBatteryVoltageResponse.Value">
+            <summary>
+            Gets the value.
+            </summary>
+            <value>The value.</value>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiBatteryVoltageResponse.Initialize(System.Int32,System.UInt16[])">
+            <inheritdoc />
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiBluetoothAddressResponse">
+            <summary>
+            Represents an AHI Bluetooth address response.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiBluetoothAddressResponse.Value">
+            <summary>
+            Gets the value.
+            </summary>
+            <value>The value.</value>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiBluetoothAddressResponse.Initialize(System.Int32,System.UInt16[])">
+            <inheritdoc />
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiEarbudPositionResponse">
+            <summary>
+            Represents a new AHI earbud position response.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiEarbudPositionResponse.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiEarbudPositionResponse"/> class.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiEarbudPositionResponse.Value">
+            <summary>
+            Gets the value.
+            </summary>
+            <value>The value.</value>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiEarbudPositionResponse.Initialize(System.Int32,System.UInt16[])">
+            <inheritdoc />
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiFirmwareVersionResponse">
+            <summary>
+            Represents a new AHI firmware version response.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiFirmwareVersionResponse.Version">
+            <summary>
+            Gets the value.
+            </summary>
+            <value>The value.</value>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiFirmwareVersionResponse.Vendor">
+            <summary>
+            Gets the vendor ID.
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiFirmwareVersionResponse.Initialize(System.Int32,System.UInt16[])">
+            <inheritdoc />
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiFuelGaugeProfileResponse">
+            <summary>
+            Represents an AHI fuel gauge profile response.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiFuelGaugeProfileResponse.Value">
+            <summary>
+            Gets the value.
+            </summary>
+            <value>The value.</value>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiFuelGaugeProfileResponse.Initialize(System.Int32,System.UInt16[])">
+            <inheritdoc />
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiMeasurementTemperatureResponse">
+            <summary>
+            Represents a AHI measurement temperature response.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiMeasurementTemperatureResponse.Vthm">
+            <summary>
+            Get the VThm temperature.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiMeasurementTemperatureResponse.Sensor">
+            <summary>
+            Get the sensor temperature.
+            </summary>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse">
+            <summary>
+            Represents an AHI response.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse.ResultCode">
+            <summary>
+            Gets the result code from TestEngine.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse.Result">
+            <summary>
+            Gets the result from device.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse.Parameters">
+            <summary>
+            Get the response parameters.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse.Data">
+            <summary>
+            Gets the response data.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse.IsValid">
+            <summary>
+            Gets a flag value indicating whether the response is valid or not.
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse.Initialize(System.Int32,System.UInt16[])">
+            <summary>
+            Initialize this instance with response data.
+            </summary>
+            <param name="resultCode">The result code.</param>
+            <param name="data">The response data.</param>
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiSensorTestResponse">
+            <summary>
+            Represents a AHI sensor test response.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiSensorTestResponse.Value">
+            <summary>
+            Gets the test result.
+            </summary>
+            <value>The test result.</value>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiSensorTestResponse.Initialize(System.Int32,System.UInt16[])">
+            <inheritdoc />
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiTWSPrimaryBDAResponse">
+            <summary>
+            Represents an AHI Get TWS BDA.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiTWSPrimaryBDAResponse.Value">
+            <summary>
+            Gets the value.
+            </summary>
+            <value>The value.</value>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiTWSPrimaryBDAResponse.Initialize(System.Int32,System.UInt16[])">
+            <inheritdoc />
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiVthmValueResponse">
+            <summary>
+            Represents a AHI vthm value response.
+            Implements the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+            </summary>
+            <seealso cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiResponse" />
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiVthmValueResponse.Thm">
+            <summary>
+            Get the THM_IN ADC reading value (raw data).
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiVthmValueResponse.Bias">
+            <summary>
+            Get the BIAS_IN ADC reading value (raw data).
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.AhiVthmValueResponse.Initialize(System.Int32,System.UInt16[])">
+            <inheritdoc />
+        </member>
+        <member name="T:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient">
+            <summary>
+            Provides wrapper for Test Engine.
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient"/> class.
+            </summary>
+            <param name="blueSuiteFolder">The blue suite folder.</param>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.Version">
+            <summary>
+            Gets the version of Test Engine.
+            </summary>
+            <value>The version.</value>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.Handle">
+            <summary>
+            Gets the handle of test engine.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.IsConnected">
+            <summary>
+            Gets a value indicating whether the device is connected or not.
+            </summary>
+            <value><c>true</c> if the device is connected; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.ReadTimeout">
+            <summary>
+            Gets or sets the read timeout in seconds.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.Log">
+            <summary>
+            Gets or sets the logging function.
+            </summary>
+        </member>
+        <member name="P:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.Error">
+            <summary>
+            Gets or set the error logging function.
+            </summary>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.Open(Foster.TestEngineWrapper.Robin2.Qualcomm.HostTransport,System.String,System.UInt32,System.Int32,System.Int32)">
+            <summary>
+            Open a new connection.
+            </summary>
+            <param name="transport">The transport.</param>
+            <param name="device">
+            The device.<br/>
+            e.g.: "\\.\COMn" where 'n' is the number of the COM port.<br/>
+            USB device names take the form "\\.\CSRn".<br/>
+            For TRB, the serial number of the usb2trb converter e.g. "123456" may be used.<br/>
+            For USB_DBG, the port identifier of the corresponding USB Hub Filter (e.g. "100") may be used.<br/>
+            Alternatively, a sequence number ranging from 1 to the number<br/>
+            of connected devices may be used for TRB and USB_DBG.<br/>
+            For further details  of TRB and USB_DBG device identifiers, refer to CS-00410202-UG.
+            </param>
+            <param name="dataRate">The data rate for UART connections only.</param>
+            <param name="retryTimeOut">The retry timeout in ms.</param>
+            <param name="usbTimeOut">
+            The USB timeout in ms for USB connections only.<br/>
+            If USB is not used then this value can be set to 0.
+            </param>
+            <code>
+            TestEngineClient client = null;
+            try
+            {
+                client = new TestEngineClient();
+                var isOk = client.Open(
+                    HostTransport.TRB,
+                    "1", // TRB: Serial Number(176616) or port identify(1)
+                    0, 
+                    1000, 
+                    1000);
+                if (isOk)
+                {
+                    // puts your code here.
+                }
+            }
+            finally
+            {
+                client?.Close();
+            }
+            </code>
+            <returns>Return a <see cref="T:System.Boolean"/> value indicating whether the connection is opened or not.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.Open(Foster.TestEngineWrapper.Robin2.Qualcomm.DebugTransport,System.Int32,System.Int32)">
+            <summary>
+            Open a new connection.
+            </summary>
+            <param name="transport">The transport.</param>
+            <param name="multi">
+            A gate on a multi-SPI interface. Set to zero for TRB and USB_DBG transports, <br/>
+            and when communicating with a single device attached to a standard LPT_SPI or USB_SPI port. <br/>
+            When using the gang programmer hardware, set to 0 - 15 to select the device<br/>
+            to connect to (the transport parameter must be DEBUG or LPT_SPI in this case).
+            </param>
+            <param name="port">
+            Defines the physical port to use. Port enumeration numbers start from 0 for the USB_SPI transport<br/>
+            and from 1 for all other transports. For transports other than LPT_SPI, the serial number<br/>
+            (or, in the case of USB_DBG, the port identifier of the corresponding USB Hub Filter) may be used<br/>
+            as an alternative to the port enumeration number. For further details of TRB and<br/>
+            USB_DBG device identifiers, refer to CS-00410202-UG.<br/>
+            Set to -1 to use the default (first available port found).<br/>
+            NOTE: Default may be overridden by the "SPI_PORT" environment variable.
+            </param>
+            <code>
+            TestEngineClient client = null;
+            try
+            {
+                client = new TestEngineClient();
+                var isOk = client.Open(DebugTransport.USB_TRB, 0, -1);
+                if (isOk)
+                {
+                    // puts your code here.
+                }
+            }
+            finally
+            {
+                client?.Close();
+            }
+            </code>
+            <returns>Return a <see cref="T:System.Boolean"/> value indicating whether the connection is opened or not.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.Close">
+            <summary>
+            Closes the current connection.
+            </summary>
+            <returns>A <see cref="T:System.Int32"/> value that represent the handling result.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.GetLastError">
+            <summary>
+            Gets the last error.
+            </summary>
+            <returns>A <see cref="T:System.UInt32"/> that represents the error code.</returns>
+            <exception cref="T:System.InvalidOperationException">Occurred when call this method when connection is closed.</exception>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.WriteLog(System.String,System.Object[])">
+            <summary>
+            Writes log.
+            </summary>
+            <param name="format">The message format.</param>
+            <param name="parameters">The parameters.</param>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.WriteError(System.String,System.Object[])">
+            <summary>
+            Writes error.
+            </summary>
+            <param name="format">The message format.</param>
+            <param name="parameters">The parameters.</param>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.AppWrite(Foster.TestEngineWrapper.Robin2.Qualcomm.AhiPackage)">
+            <summary>
+            Writes the package to the connected device.
+            </summary>
+            <param name="package">The package to write.</param>
+            <returns>Returns a <see cref="T:System.Int32"/> value indicating whether the operation is succeeded or not.</returns>
+            <exception cref="T:System.InvalidOperationException">Throws if connection is closed.</exception>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.AppRead``1">
+            <summary>
+            Reads response from the connected device.
+            </summary>
+            <typeparam name="TResponse">The response type.</typeparam>
+            <returns>Returns a response from the device.</returns>
+            <exception cref="T:System.InvalidOperationException">Throws if connection is closed.</exception>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.Send``1(Foster.TestEngineWrapper.Robin2.Qualcomm.AhiCommand)">
+            <summary>
+            Sends a command to the device.
+            </summary>
+            <param name="command">The command to send.</param>
+            <typeparam name="TResponse">The response type.</typeparam>
+            <returns>Returns a response from the device.</returns>
+            <exception cref="T:System.ArgumentNullException">Throws if the command is null.</exception>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.SetOperationMode(Foster.TestEngineWrapper.Robin2.Qualcomm.OperationMode)">
+            <summary>
+            Sets the operation mode.
+            </summary>
+            <param name="operationMode">The operation mode.</param>
+            <returns>Returns a response from the device.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.StartSensorTest">
+            <summary>
+            Starts the sensor test.
+            </summary>
+            <returns>Returns a response from the device.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.GetEarbudPosition">
+            <summary>
+            Gets the earbud position.
+            </summary>
+            <returns>Returns a response from the device.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.GetBatteryVoltage">
+            <summary>
+            Gets the battery voltage in mV.
+            </summary>
+            <returns>Returns a response from the device.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.GetVthmValue">
+            <summary>
+            Gets the Vthm value in mV.
+            </summary>
+            <returns>Returns a response from the device.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.GetFirmwareVersion">
+            <summary>
+            Gets the firmware version.
+            </summary>
+            <returns>Returns a response from the device.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.GetBluetoothAddress">
+            <summary>
+            Gets the Bluetooth address.
+            </summary>
+            <returns>Returns a response from the device.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.FactoryReset">
+            <summary>
+            Executes factory reset.
+            </summary>
+            <returns>Returns a response from the device.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.ProhibitPeerPairing(System.Boolean)">
+            <summary>
+            Prohibits peer paring.
+            </summary>
+            <param name="disable"></param>
+            <returns>Returns a response from the device.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.MeasureTemperature">
+            <summary>
+            Measures the temperature.
+            </summary>
+            <returns>Returns a response from the device.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.GetTWSPrimaryBDA">
+            <summary>
+            Reads TWS primary BDA.
+            </summary>
+            <returns>Returns a response from the device.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.ClearHandsetPDL">
+            <summary>
+            Clears handset PDL.
+            </summary>
+            <returns>Returns a response from the device.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.ControlProximitySensor(System.Boolean)">
+            <summary>
+            Controls the proximity sensor.
+            </summary>
+            <param name="enable">Enable the proximity sensor or not.</param>
+            <returns>Returns a response from the device.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.SetAnc(Foster.TestEngineWrapper.Robin2.Qualcomm.AncParam)">
+            <summary>
+            Sets the anc setting.
+            </summary>
+            <param name="ancSetting">The ANC Setting.</param>
+            <returns>Returns a response from the device.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.GetBatteryLevel">
+            <summary>
+            Gets battery level.
+            </summary>
+            <returns>Returns a response from the device.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.GetFuelGaugeProfile">
+            <summary>
+            Gets the fuel gauge profile id.
+            </summary>
+            <returns>Returns a response from the device.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.RestoreDefault">
+            <summary>
+            Restore default.
+            </summary>
+            <returns>Returns a response from the device.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.RunFuelGaugeInit">
+            <summary>
+            Run fuel gauge initialize.
+            </summary>
+            <returns>Returns a response from the device.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.CheckLicenses(System.UInt16[])">
+            <summary>
+            The number of features to check. 
+            </summary>
+            <param name="ids">
+            Pointer to an array of length numFeatureIds, to contain the results of the license check for the given featureIds. 
+            Each array element is a boolean value (0 = feature is unlicensed, 1 = feature is licensed). 
+            </param>
+            <returns>Each array element is a boolean value.Returns null on failure.</returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.TeRadTxCwStart(System.Byte,System.Byte)">
+            <summary>
+            Starts unmodulated continuous Carrier Wave transmission.
+            This function is supported only for devices supporting QHCI commands (QCC304x / QCC514x and later ICs). 
+            </summary>
+            <param name="channel">Bluetooth RF channel (0-78). </param>
+            <param name="power">Power level (0-9, where 0 is the lower power).
+            Note that the highest usable power level is dependent on the device power table configuration. </param>
+            <returns></returns>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.McSetXtalLoadCapacitance(System.UInt16)">
+            <summary>
+            Sets the active crystal load capacitance value. For CSRA681xx and later ICs,<br/>
+            this is effectively a coarse frequency trim adjustment, with teMcSetXtalFreqTrim <br/>
+            providing a fine trim adjustment.<br/>
+            This function is not supported for BlueCore and CSRC9xxx ICs.
+            </summary>
+            <param name="capacitance">
+            Xtal load capacitance value to write (active XtalLoadCapacitance MIB value).
+            </param>
+            <returns>Returns a <see cref="T:System.Int32"/> value indicating whether the operation is succeeded or not.</returns>
+            <exception cref="T:System.InvalidOperationException">Throws if connection is closed.</exception>
+        </member>
+        <member name="M:Foster.TestEngineWrapper.Robin2.Qualcomm.TestEngineClient.McSetXtalFreqTrim(System.UInt16,System.Int16@)">
+            <summary>
+            Sets the active crystal frequency trim value, and returns the equivalent MIB value.<br/>
+            For CSRA681xx and later ICs, this is a fine frequency trim adjustment, with teMcSetXtalLoadCapacitance<br/>
+            providing a coarse trim adjustment.<br/>
+            This function is not supported for BlueCore ICs - use radiotestCfgXtalFtrim or radiotestCalcXtalOffset instead.
+            </summary>
+            <param name="trimVal">
+            Frequency trim value to write. For CSRC9xxx ICs this value is a register value.<br/>
+            For CSRA681xx and later ICs this value is effectively the XtalFreqTrim MIB value,<br/>
+            written in 2's complement form (range -16 to 15).
+            </param>
+            <param name="mibVal">The equivalent frequency trim MIB value for the given trim value (output parameter).</param>
+            <returns>Returns a <see cref="T:System.Int32"/> value indicating whether the operation is succeeded or not.</returns>
+            <exception cref="T:System.InvalidOperationException">Throws if connection is closed.</exception>
+        </member>
+    </members>
+</doc>
