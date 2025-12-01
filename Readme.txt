@@ -16,3 +16,8 @@ Release files:
     -> Command line demo application which supports crystal trim adjustment.
 
 
+
+Changing Summary:
+
+2025/12/1
+  - Added 'Mic Detection Test Mode' to the operation mode enums.
